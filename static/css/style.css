@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light;
+  --ink: #15342f;
+  --muted: #647773;
+  --green: #2f725d;
+  --lime: #d7ed9f;
+  --paper: #f5f8f6;
+  --line: #dce5df;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+a { color: inherit; }
+.site-header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px max(6vw, calc((100vw - 1200px) / 2));
+}
+.site-header { border-bottom: 1px solid var(--line); }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 20px "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+}
+.brand-accent { color: var(--green); }
+nav { display: flex; gap: 32px; }
+nav a, .text-link { font-size: 13px; font-weight: 600; text-decoration: none; }
+nav a:hover, .text-link:hover { color: var(--green); }
+.hero {
+  display: flex;
+  min-height: 490px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 85px max(10vw, calc((100vw - 1050px) / 2));
+  background: radial-gradient(ellipse at 75% 35%, #e5efd9 0, transparent 40%), var(--paper);
+}
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.hero .eyebrow span, .result-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #88ae60;
+  vertical-align: 1px;
+}
+h1, h2 { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -2px; }
+h1 { margin: 0; font-size: clamp(42px, 6vw, 72px); line-height: 1.08; }
+h1 span { color: var(--green); }
+.hero-description { max-width: 430px; margin: 24px 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.text-link { display: inline-flex; gap: 10px; align-items: center; padding-bottom: 5px; border-bottom: 1px solid #8eaa9b; }
+.hero-note {
+  width: 260px;
+  padding: 25px;
+  border: 1px solid #d5e0d5;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 60%);
+  box-shadow: 0 14px 40px rgb(34 65 50 / 5%);
+}
+.note-icon { color: var(--green); font-size: 24px; }
+.hero-note p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.hero-note strong { color: var(--ink); font-size: 14px; }
+.note-line { display: block; width: 100%; margin-top: 21px; border-top: 1px solid var(--line); }
+.hero-note .note-caption { margin-bottom: 0; font-size: 10px; }
+.estimator-section { padding: 85px max(10vw, calc((100vw - 1050px) / 2)); background: white; }
+.section-heading { max-width: 600px; margin-bottom: 38px; }
+.section-heading h2, .method-content h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 42px); }
+.section-heading > p:last-child { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.estimator-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .75fr); gap: 60px; align-items: start; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+.field { display: grid; gap: 9px; font-size: 12px; font-weight: 600; }
+.field-unit { color: var(--muted); font-weight: 400; }
+input, select {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #d9e3dd;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font: 400 13px "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(47 114 93 / 12%); }
+input::placeholder { color: #a4b0ab; }
+.field-error { min-height: 14px; color: #aa3b33; font-size: 11px; font-weight: 400; }
+[aria-invalid="true"] { border-color: #aa3b33; }
+.submit-button {
+  display: flex;
+  width: 100%;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font: 600 13px "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+.submit-button:hover { background: #245c4b; }
+.submit-button:focus-visible { outline: 3px solid #a9cc7c; outline-offset: 3px; }
+.submit-button:disabled { cursor: wait; opacity: .7; }
+.privacy-note { color: var(--muted); font-size: 11px; }
+.privacy-note span { color: var(--green); font-size: 8px; }
+.result-card { min-height: 325px; padding: 22px; border: 1px solid var(--line); border-radius: 11px; background: #f7faf7; }
+.result-topline { color: #71817a; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.result-dot { width: 6px; height: 6px; }
+.result-label { margin: 43px 0 8px; color: var(--muted); font-size: 12px; }
+.result-placeholder { margin: 0; color: #c3cec7; font: 600 40px "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.result-amount { margin: 0; color: var(--green); font: 700 clamp(32px, 4vw, 42px) "Avenir Next", Avenir, "Segoe UI", sans-serif; letter-spacing: -2px; overflow-wrap: anywhere; }
+.result-description { margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.result-message { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.error-message { color: #91352f; }
+.result-disclaimer { display: flex; gap: 10px; margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); }
+.result-disclaimer > span { display: grid; width: 16px; height: 16px; flex: 0 0 16px; place-items: center; border: 1px solid #9cad9f; border-radius: 50%; color: var(--green); font-size: 10px; }
+.result-disclaimer p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.method-section { padding: 75px max(10vw, calc((100vw - 1050px) / 2)); background: #edf3ee; }
+.method-content { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+.method-content h2 { line-height: 1.2; }
+.method-content > p { max-width: 500px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+footer { gap: 20px; padding-top: 27px; padding-bottom: 27px; background: #173a33; color: white; }
+.footer-brand { font-size: 16px; }
+.footer-brand .brand-accent { color: var(--lime); }
+footer p, footer > span { color: #cad7d1; font-size: 10px; }
+
+@media (max-width: 760px) {
+  .site-header, footer { padding-right: 6vw; padding-left: 6vw; }
+  .hero { min-height: auto; flex-direction: column; align-items: flex-start; padding: 65px 8vw; }
+  .hero-note { width: min(100%, 380px); }
+  .estimator-section, .method-section { padding: 65px 8vw; }
+  .estimator-layout { grid-template-columns: 1fr; gap: 35px; }
+  .result-card { min-height: 290px; }
+}
+@media (max-width: 480px) {
+  .site-header { padding-top: 18px; padding-bottom: 18px; }
+  nav { gap: 14px; }
+  nav a { font-size: 11px; }
+  .form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .field-error { min-height: 0; }
+  .method-content { grid-template-columns: 1fr; gap: 8px; }
+  footer { flex-wrap: wrap; }
+  footer p { order: 3; width: 100%; margin-bottom: 0; }
+}

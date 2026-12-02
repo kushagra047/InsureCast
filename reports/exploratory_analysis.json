@@ -1,0 +1,107 @@
+{
+  "categorical_frequencies": {
+    "region": {
+      "northeast": 324,
+      "northwest": 325,
+      "southeast": 364,
+      "southwest": 325
+    },
+    "sex": {
+      "female": 662,
+      "male": 676
+    },
+    "smoker": {
+      "no": 1064,
+      "yes": 274
+    }
+  },
+  "clean_shape": {
+    "columns": 7,
+    "rows": 1337
+  },
+  "column_types": {
+    "age": "int64",
+    "bmi": "float64",
+    "charges": "float64",
+    "children": "int64",
+    "region": "str",
+    "sex": "str",
+    "smoker": "str"
+  },
+  "exact_duplicate_rows": 1,
+  "iqr_outlier_counts": {
+    "age": 0,
+    "bmi": 9,
+    "charges": 139,
+    "children": 0
+  },
+  "missing_values": {
+    "age": 0,
+    "bmi": 0,
+    "charges": 0,
+    "children": 0,
+    "region": 0,
+    "sex": 0,
+    "smoker": 0
+  },
+  "numeric_correlations_with_charges": {
+    "age": 0.298,
+    "bmi": 0.198,
+    "charges": 1.0,
+    "children": 0.067
+  },
+  "numeric_summary": {
+    "age": {
+      "25%": 27.0,
+      "50%": 39.0,
+      "75%": 51.0,
+      "count": 1337.0,
+      "max": 64.0,
+      "mean": 39.222,
+      "min": 18.0,
+      "std": 14.044
+    },
+    "bmi": {
+      "25%": 26.29,
+      "50%": 30.4,
+      "75%": 34.7,
+      "count": 1337.0,
+      "max": 53.13,
+      "mean": 30.663,
+      "min": 15.96,
+      "std": 6.1
+    },
+    "charges": {
+      "25%": 4746.344,
+      "50%": 9386.161,
+      "75%": 16657.717,
+      "count": 1337.0,
+      "max": 63770.428,
+      "mean": 13279.121,
+      "min": 1121.874,
+      "std": 12110.36
+    },
+    "children": {
+      "25%": 0.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "count": 1337.0,
+      "max": 5.0,
+      "mean": 1.096,
+      "min": 0.0,
+      "std": 1.206
+    }
+  },
+  "source_shape": {
+    "columns": 7,
+    "rows": 1338
+  },
+  "target_summary_usd": {
+    "maximum": 63770.42801,
+    "median": 9386.1613,
+    "minimum": 1121.8739
+  },
+  "visualizations": [
+    "reports/figures/eda_overview.png"
+  ]
+}

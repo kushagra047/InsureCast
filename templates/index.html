@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>InsureCast — Medical cost estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="InsureCast home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>Insure<span class="brand-accent">Cast</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#estimator">Cost estimator</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> A machine-learning estimate</p>
+          <h1>A clearer view of<br><span>medical costs.</span></h1>
+          <p class="hero-description">
+            Explore an educational estimate based on a handful of personal
+            attributes and a public dataset. Your details are not stored.
+          </p>
+          <a class="text-link" href="#estimator">Estimate a cost <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="hero-note" aria-label="Important information">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p><strong>Not an insurance quote</strong><br>
+            This model is for learning and exploration, not real-world decisions.</p>
+          <span class="note-line" aria-hidden="true"></span>
+          <p class="note-caption">Built with a reproducible regression pipeline</p>
+        </aside>
+      </section>
+
+      <section class="estimator-section" id="estimator">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Your estimate</p>
+          <h2>Tell us a little about you.</h2>
+          <p>All fields are required. Values are limited to ranges and categories
+            represented in the training dataset.</p>
+        </div>
+
+        <div class="estimator-layout">
+          <form id="prediction-form" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Age <span class="field-unit">(years)</span></span>
+                <input name="age" type="number" min="18" max="64" step="1" inputmode="numeric" placeholder="e.g. 30" required aria-describedby="age-error">
+                <small class="field-error" id="age-error"></small>
+              </label>
+              <label class="field">
+                <span>BMI</span>
+                <input name="bmi" type="number" min="15.96" max="53.13" step="any" inputmode="decimal" placeholder="e.g. 25.5" required aria-describedby="bmi-error">
+                <small class="field-error" id="bmi-error"></small>
+              </label>
+              <label class="field">
+                <span>Sex</span>
+                <select name="sex" required aria-describedby="sex-error">
+                  <option value="" selected disabled>Select an option</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                </select>
+                <small class="field-error" id="sex-error"></small>
+              </label>
+              <label class="field">
+                <span>Children / dependents</span>
+                <select name="children" required aria-describedby="children-error">
+                  <option value="" selected disabled>Select a number</option>
+                  <option value="0">0</option><option value="1">1</option>
+                  <option value="2">2</option><option value="3">3</option>
+                  <option value="4">4</option><option value="5">5</option>
+                </select>
+                <small class="field-error" id="children-error"></small>
+              </label>
+              <label class="field">
+                <span>Smoker</span>
+                <select name="smoker" required aria-describedby="smoker-error">
+                  <option value="" selected disabled>Select an option</option>
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+                <small class="field-error" id="smoker-error"></small>
+              </label>
+              <label class="field">
+                <span>U.S. region</span>
+                <select name="region" required aria-describedby="region-error">
+                  <option value="" selected disabled>Select a region</option>
+                  <option value="northeast">Northeast</option>
+                  <option value="northwest">Northwest</option>
+                  <option value="southeast">Southeast</option>
+                  <option value="southwest">Southwest</option>
+                </select>
+                <small class="field-error" id="region-error"></small>
+              </label>
+            </div>
+            <button class="submit-button" type="submit">
+              <span class="button-label">Estimate my cost</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <p class="privacy-note"><span aria-hidden="true">●</span> Your information is used only for this estimate.</p>
+          </form>
+
+          <aside class="result-card" aria-live="polite" aria-atomic="true">
+            <div class="result-topline"><span class="result-dot"></span><span id="result-status">READY WHEN YOU ARE</span></div>
+            <div id="result-content">
+              <p class="result-label">Your estimate</p>
+              <p class="result-placeholder">— — —</p>
+              <p class="result-description">Complete the form to see a model-generated estimate.</p>
+            </div>
+            <div class="result-disclaimer">
+              <span aria-hidden="true">i</span>
+              <p>An estimate in USD from a limited educational dataset. No monthly
+                or annual time period is specified by the source data.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="method-section">
+        <p class="eyebrow">02 / How it works</p>
+        <div class="method-content">
+          <h2>Data in.<br>Estimate out.</h2>
+          <p>InsureCast uses a trained regression model and the same preprocessing
+            pipeline used during training. It learns patterns in a public
+            educational dataset—not the needs or costs of every individual.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="/">Insure<span class="brand-accent">Cast</span></a>
+      <p>Educational use only. Not an official quote or financial advice.</p>
+      <span>© InsureCast</span>
+    </footer>
+  </body>
+</html>
